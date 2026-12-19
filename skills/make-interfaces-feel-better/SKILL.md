@@ -16,13 +16,14 @@ When reviewing, slow the interface down: replay motion at 10% speed in the brows
 | --- | --- |
 | [Typography](typography.md) | Size floors, text wrapping, font smoothing, tabular numbers, variable fonts (Qt), CJK fallback metrics |
 | [Surfaces](surfaces.md) | Border radius, optical alignment, shadows, image outlines, hit areas, status glyphs |
-| [Animations](animations.md) | Interruptible animations, enter/exit transitions, icon animations, scale on press, motion restraint |
+| [Layout](layout.md) | Controls kept near their labels, row width caps, what the trailing edge is for, label placement, dialog button order |
+| [Animations](animations.md) | Interruptible animations, enter/exit transitions, icon animations, scale on press, motion restraint, loading indicators matched to the wait |
 | [Icons](icons.md) | Icon stroke weight, states via `currentColor`, outline vs fill, sizing, RTL flipping |
 | [Performance](performance.md) | Transition specificity, `will-change` usage |
 | [Color](color.md) | Palette restraint, perceptual ramps, one color one meaning, one filled action, token roles, dark mode, measured contrast |
-| [Writing](write.md) | Product copy and READMEs: effect over mechanism, internals off the screen, filler, no persona (friend, salesperson, writer), headlines that say what the thing is, policy pages, error messages, disclosure, tooltips, explanations shelved behind an info button or expander, key names filled in from the binding, every locale, one middle dot joining two items, Korean register |
+| [Writing](write.md) | Product copy and READMEs: effect over mechanism, internals off the screen, filler, no persona (friend, salesperson, writer), headlines that say what the thing is, policy pages, error messages, disclosure, tooltips, explanations shelved behind an info button or expander, undo instead of confirmation, entries checked once finished, key names filled in from the binding, every locale, one middle dot joining two items, Korean register |
 | [Game writing](game-write.md) | Text inside games: a fiction everyone in it lives as true, no selling to a player who already chose the game (gacha shops included), situation before feature, in-world forms, machine voice vs character monologue, real failures kept out of the fiction, characters who cannot see the screen and have work instead of features to recite, the first minutes of play, chapter names that keep the story's secrets, clues instead of hint ladders, words instead of middle dots, absurd humour |
-| [Interruptions](interruptions.md) | Full-screen takeovers, consent ceremonies, countdowns, escape routes, warnings, codes and secrets on screen |
+| [Interruptions](interruptions.md) | Full-screen takeovers, consent ceremonies, countdowns, escape routes, warnings, codes and secrets on screen, consent prompts without pressure |
 | [Qt](qt.md) | Qt Widgets/QML projects — QSS limits, QPainter chrome, Qt animations, size-hint traps, theme switching, pixel verification |
 
 **Qt projects:** if the codebase is Qt (Qt Widgets or QML), read [qt.md](qt.md) before applying anything else — the CSS snippets in this skill do not translate to QSS, and QSS must stay a color-only layer.
@@ -111,7 +112,7 @@ No custom animation on high-frequency interactions: the attention cost repeats o
 
 ### 21. Restrain the Palette
 
-One dominant color family plus one accent; every other non-semantic color is derived by changing lightness, chroma, or alpha in a perceptual space (OKLCH, not HSL) — never by adding a hue. A hue means one thing everywhere: success/warning/danger are reserved words, and the accent marks what is interactive. One filled primary action per view. Never use pure `#000000`/`#FFFFFF` backgrounds or RGB primaries; use a near-black or off-white. Contrast is measured, never estimated. See [color.md](color.md).
+One dominant color family plus one accent; every other non-semantic color is derived by changing lightness, chroma, or alpha in a perceptual space (OKLCH, not HSL) — never by adding a hue. A hue means one thing everywhere: success/warning/danger are reserved words, and the accent marks what is interactive. One filled primary action per view. Never use pure `#000000`/`#FFFFFF` backgrounds or RGB primaries; use a near-black or off-white (pure black only for a true-black OLED view such as a video player). Contrast is measured, never estimated. See [color.md](color.md).
 
 ### 22. In Qt, QSS Is Only a Color Coat
 
@@ -125,12 +126,17 @@ Small text is an exception you justify, not a default. Web floors: `16px` for lo
 
 Name and describe things by what the user gets, not how it works. Keep internals (config keys, process names, registry paths, state-machine terms) off the screen, cut sentences that repeat what is already shown or defend the product, give the product no persona (not a friend who chats and comforts, not a salesperson who praises or defends it, not a writer who reaches for images), shelve explanations of a control behind an info button or expander beside it instead of printing them under it, and never show a raw error as the message: say what happened and what to do, and keep the raw text in details or the log. See [write.md](write.md).
 
+### 25. Keep Things Near What They Belong To
+
+Do not push a value, a primary action or a frequently used control to the trailing edge of a wide row, where it sits far from its label and where attention is thinnest. Cap label and control rows at about `600px`, put the label above, or right-align labels against their controls. The trailing edge holds rarely used items and platform conventions (window controls and dialog buttons on the platform's side, right-aligned numeric columns). Say trailing, not right, so the rule mirrors in right-to-left locales. See [layout.md](layout.md).
+
 ## Common Mistakes
 
 | Mistake | Fix |
 | --- | --- |
 | Same border radius on parent and child | Calculate `outerRadius = innerRadius + padding` |
 | Icons look off-center | Adjust optically with padding or fix SVG directly |
+| Label at the leading edge and its switch, value or button at the far end of a full-width row (`space-between`, `margin-left: auto`, a stretch) | Cap the row at about `600px`, stack the label above, or right-align labels against the controls (see [layout.md](layout.md)) |
 | Border used only to fake elevation | Use layered `box-shadow` with transparency; keep structural and state borders |
 | Jarring staged entrance or contextual exit | Stagger infrequent entrances and keep context-preserving exits subtle |
 | Numbers cause layout shift | Apply `tabular-nums` |
@@ -143,6 +149,7 @@ Name and describe things by what the user gets, not how it works. Keep internals
 | Separate icon assets per state | One `currentColor` SVG, states via CSS |
 | Filled icons everywhere | Outline as default, fill only for the active state |
 | Entrance animation on every hover or keystroke | Instant feedback or ≤150ms opacity/color transition |
+| A spinner that flashes on a fast load, a skeleton for a download, a bare loading image for a long wait | No indicator under about a second; a looped indicator up to ten; progress and a stop control beyond; real content during an unavoidable wait (see [animations.md](animations.md)) |
 | Status dot drawn as a bar or ring reads as a character (−, O) | Filled dot + halo; dim the same shape for "off" (see [surfaces.md](surfaces.md)) |
 | Subtle hover/state tint is painted but imperceptible | Pixel-diff the state render against normal and retune the alpha (see [qt.md](qt.md)) |
 | Panel body repeats the panel title as a static label | The header names the unit; the body holds only parameter captions |
@@ -151,6 +158,7 @@ Name and describe things by what the user gets, not how it works. Keep internals
 | `text-xs`, `10px` or `11px` on labels, descriptions or errors | Raise to the size floor; small sizes only for named exceptions (see [typography.md](typography.md)) |
 | Setting description names the config key or the mechanism | Describe the effect on the user and when to change it (see [write.md](write.md)) |
 | An explanation printed under every setting, always visible | The label carries the effect; the explanation goes behind an info button or expander beside the item (see [write.md](write.md)) |
+| A confirmation dialog before every delete, or an error that appears while the user is still typing | Run an undoable action and offer undo, and hold one that cannot be undone behind an undo or confirm it; check an entry once it is finished (see [write.md](write.md)) |
 | `error.message` or an error code rendered as the message | Written message with cause and next action; raw text in details or the log (see [write.md](write.md)) |
 | A key name typed into a sentence where keys can be rebound; a policy page that opens with what the product does not collect | Fill the key in from the current binding; let the list of what is collected be the proof (see [write.md](write.md)) |
 | The product chats, comforts, asks or speaks as "I"; tagline verse, self-praise or a README that sells itself | Labels, instructions, facts and results only: the product has no persona (see [write.md](write.md)) |
@@ -165,7 +173,7 @@ Use `full` when no review mode is supplied.
 | Mode | Coverage | Finding cap |
 | --- | --- | --- |
 | `quick` | Primary user path and highest-traffic states; report only `HIGH` and `MEDIUM` issues | 5 |
-| `full` | Entire requested scope across typography, surfaces, animations, icons, performance, color, writing, and (in Qt projects) qt | 15 |
+| `full` | Entire requested scope across typography, surfaces, layout, animations, icons, performance, color, writing, and (in Qt projects) qt | 15 |
 
 ### Scope and Coverage
 
@@ -243,13 +251,17 @@ When there are no findings, omit the findings table, state "No actionable interf
 - [ ] No `transition: all` — only specific properties
 - [ ] `will-change` only on transform/opacity/filter, never `all`
 - [ ] Interactive elements have at least 40×40px hit area
-- [ ] One accent hue derived in a perceptual space; each hue keeps one meaning; one filled primary action per view; no pure black/white backgrounds; every contrast value measured (see [color.md](color.md))
+- [ ] No value, primary action or frequently used control sits at the trailing edge of a row wider than about `600px`; the trailing edge holds only secondary items and platform conventions (see [layout.md](layout.md))
+- [ ] One accent hue derived in a perceptual space; each hue keeps one meaning; one filled primary action per view; no pure black/white backgrounds outside a true-black OLED view; every contrast value measured (see [color.md](color.md))
 - [ ] Status glyphs are filled shapes that can't be misread as characters; neutral values are omitted, not printed (see [surfaces.md](surfaces.md))
 - [ ] Takeover screens are leavable with both a key and a visible control, the exit is stated in words, and leaving is reported as a cancellation rather than a failure (see [interruptions.md](interruptions.md))
 - [ ] Timers state when the screen ends, never how long is left and never that it closes itself (see [interruptions.md](interruptions.md))
+- [ ] Consent prompts have nothing pre-ticked, make refusing as easy as agreeing, never appear on launch or on Back, and do not return after a refusal (see [interruptions.md](interruptions.md))
+- [ ] Loading indicators match the wait: no indicator under about a second, progress and a way to stop past ten seconds (see [animations.md](animations.md))
 - [ ] Icon stroke weight matches adjacent text weight, and icon states recolor one SVG through `currentColor` (see [icons.md](icons.md))
 - [ ] No label, description, error or button text below the size floor; small sizes are named exceptions (see [typography.md](typography.md))
 - [ ] Copy says what the user gets, shows no internals, repeats nothing already shown, gives the product no persona, shelves explanations behind an info button or expander instead of printing them under each setting, uses 합니다체 rather than 해요체 in Korean, never lists with middle dots (one per line, joining two items), and every error states the cause and the next action instead of a raw message (see [write.md](write.md))
+- [ ] Actions that can be undone run and offer undo instead of asking first, and entries are checked once the user has finished them, not while typing (see [write.md](write.md))
 - [ ] Games: the protagonist's situation explains every feature, system text stays dry while characters carry emotion, no in-world text mentions the game's own infrastructure, no character names a key, a guide arrow or the account, controls are taught one at a time, and nothing inside the game sells the game, paid shops included (see [game-write.md](game-write.md))
 - [ ] Qt projects: QSS carries colors only, chrome is painted, animations are interruptible code, theme switches re-run the startup styling path, and visual changes are proven with offscreen renders (see [qt.md](qt.md))
 
@@ -257,11 +269,12 @@ When there are no findings, omit the findings table, state "No actionable interf
 
 - [typography.md](typography.md) — Size floors, text wrapping, font smoothing, tabular numbers, variable fonts (Qt), CJK fallback metrics
 - [surfaces.md](surfaces.md) — Border radius, optical alignment, shadows, image outlines, status glyphs
-- [animations.md](animations.md) — Interruptible animations, enter/exit transitions, icon animations, scale on press
+- [layout.md](layout.md): controls kept near their labels, row width caps, the trailing edge, label placement, dialog button order, Qt form layouts
+- [animations.md](animations.md) — Interruptible animations, enter/exit transitions, icon animations, scale on press, loading indicators
 - [performance.md](performance.md) — Transition specificity, `will-change` usage
 - [color.md](color.md) — Palette restraint, perceptual ramps, one color one meaning, token roles, dark mode, measured contrast
 - [icons.md](icons.md) — Icon stroke weight, states via `currentColor`, outline vs fill, sizing, RTL flipping
 - [write.md](write.md): product copy and READMEs, from labels and setting descriptions to error messages, the product's persona and Korean register
 - [game-write.md](game-write.md): text inside games, from the opening situation and character forms to system messages, monologue, the paid shop, hints and absurd humour
-- [interruptions.md](interruptions.md) — Full-screen takeovers, consent ceremonies, countdowns, escape routes, warnings, codes and secrets on screen
+- [interruptions.md](interruptions.md) — Full-screen takeovers, consent ceremonies, countdowns, escape routes, warnings, codes and secrets on screen, consent prompts without pressure
 - [qt.md](qt.md) — Qt Widgets/QML: QSS limits, design tokens, QPainter chrome, principle mapping, size-hint and item-view traps, theme switching, pixel verification
