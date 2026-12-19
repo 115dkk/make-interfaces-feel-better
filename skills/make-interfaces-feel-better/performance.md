@@ -89,12 +89,12 @@ Modern browsers are already good at optimizing on their own. Only add `will-chan
 
 ## Daily-Use Tools Answer at Once
 
-For a tool people use all day, such as a mail client, an issue tracker, an
-editor or a mixer, speed is the feature. A first-run flow that a person meets
-once is the other end of the scale: there, one step at a time and value before
-cost matter more than speed.
+For a tool people use most working days, repeating the same small actions many
+times (a mail client, an issue tracker, an editor, a mixer), speed is the
+feature. A utility opened now and then needs none of this, and no command
+palette.
 
-- **Respond within 100ms.** Gmail's creator, Paul Buchheit, put the threshold
+- **The first visible response starts within 100ms.** Gmail's creator, Paul Buchheit, put the threshold
   "where interactions feel instantaneous" at 100ms; Superhuman treats it as
   the maximum and aims below 50ms
   ([Superhuman](https://blog.superhuman.com/superhuman-is-built-for-speed/)).
@@ -112,5 +112,6 @@ cost matter more than speed.
   [animations.md](animations.md#motion-restraint)).
 - **Every frequent action has a keyboard shortcut,** shown on the control it
   triggers (see [write.md](write.md#keys-and-shortcuts)), and a command palette
-  (`Ctrl+K`, `Cmd+K` on macOS) reaches every command by name, so a person can
-  find what they cannot see.
+  reaches every command by name, so a person can find what they cannot see.
+  Open it with `Ctrl+K` (`Cmd+K` on macOS) where that key is free: rich-text
+  editors use it to insert a link, and code editors to start a chord.

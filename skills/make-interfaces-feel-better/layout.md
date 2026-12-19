@@ -75,13 +75,15 @@ added hides the focused control entirely
 ([2.4.11 Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)).
 
 - **Reserve the sticky chrome's height in the scroll.** On the web, set
-  `scroll-padding-top` and `scroll-padding-bottom` on the scrolling container
-  to the height of the sticky header and footer, so moving focus or jumping
+  `scroll-padding-top` and `scroll-padding-bottom` on the element that
+  scrolls (`html` when the whole page scrolls; on `body` it has no effect) to
+  the height of the sticky header and footer, so moving focus or jumping
   to an anchor scrolls the element clear of them.
 - **A banner that stays takes its own space.** A cookie banner or notice that
   remains on screen pushes the content instead of floating over the controls
-  a person may tab to. A toast sits where no control is, or leaves with the
-  next focus move.
+  a person may tab to. A toast without controls sits where no control is, or
+  leaves with the next focus move; a toast with an Undo stays clear of other
+  controls and stays reachable by keyboard while it is shown.
 - **Qt:** when focus moves to a widget inside a `QScrollArea`, call
   `ensureWidgetVisible(widget, xmargin, ymargin)` with a vertical margin at
   least as tall as anything pinned over the viewport. The default margin is
