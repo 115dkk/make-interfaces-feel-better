@@ -189,6 +189,32 @@ people scan without verifying anything.
   mock.** Generate a meaningless code of the same version and module count so
   the geometry is honest, and make the payload a sentence that says it is a
   sample.
+- **Let people paste and let password managers fill.** A code or password
+  field that blocks paste makes people retype a one-time code by hand, which
+  WCAG 2.2 treats as a memory test (3.3.8 Accessible Authentication).
+
+## Ask Without Pressure
+
+A consent, permission or opt-in prompt is an interruption with a decision in
+it, and the easiest way to win the decision is to cheat. The European Data
+Protection Board's guidelines on deceptive design patterns and Toss's launch
+rules for partner apps list the same tricks. None of them is allowed.
+
+- **Nothing is ticked in advance.** A pre-ticked box, or doing nothing, is not
+  consent.
+- **Refusing takes no more steps than agreeing,** and is as easy to find. The
+  answer that shares less is not a faint link under the answer that shares
+  more.
+- **Do not ask on the way in or on the way out.** No permission or marketing
+  prompt the moment the product opens, and none when the user presses Back:
+  Back goes back. Ask when the feature that needs the permission is used, and
+  say what the user gets from it.
+- **No guilt, fear or pleading.** A decline button that mocks the reader
+  ("No thanks, I don't like saving"), a warning about what they will lose, or a
+  pleading illustration steers the answer instead of asking for it.
+- **A refusal holds.** Do not ask again on every launch until the user gives
+  in. Say where the setting lives and stop (see
+  [write.md](write.md#when-the-app-acts-say-so)).
 
 ## Sign the Screen, Once
 
@@ -218,4 +244,8 @@ Put the product mark and name in one corner, small and quiet.
 - [ ] Machine-readable codes carry a do-not-share line and keep a decode floor
 - [ ] Layout places the code first and the footer relative to the container
 - [ ] Sample codes in galleries and mocks are meaningless by construction
+- [ ] Code and password fields accept paste and password managers
+- [ ] Consent prompts have nothing pre-ticked, a refusal no harder than
+  agreement, no prompt on launch or on Back, no guilt or pleading, and no
+  repeat after a refusal
 - [ ] The product mark appears exactly once, in one corner, quietly

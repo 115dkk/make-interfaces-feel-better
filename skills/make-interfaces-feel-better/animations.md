@@ -401,3 +401,28 @@ Motion is a budget, not a garnish:
   animation: bounceIn 500ms;
 }
 ```
+
+## Loading Indicators Follow the Wait
+
+A loading indicator is motion that repeats for as long as the wait lasts, so it
+spends the same budget. Choose it by how long the wait is
+([NN/g](https://www.nngroup.com/articles/progress-indicators/)):
+
+| Expected wait | Show |
+| --- | --- |
+| Under about 1 s | Nothing. A spinner that flashes for a moment reads as a glitch, and a page that blinks through a skeleton feels harder to follow than one that simply appears. |
+| About 1 to 10 s | A looped indicator on the thing that is loading, not over the whole screen. |
+| Over 10 s | How much is done (a percentage or steps), and a visible way to stop. |
+
+- **When the length is unknown, delay the indicator instead of flashing it.**
+  Show it only once the wait has passed about a second.
+- **A skeleton screen is for a full-page load** whose layout is known. It does
+  not fit a download, an upload or a conversion, and a skeleton of the app's
+  frame with no content shapes in it shows nothing.
+- **When a wait cannot be avoided, show what is already known.** The parts that
+  have loaded, what the user entered, what happens next. Toss replaced a loan
+  review screen that showed only a loading image for 20 to 30 seconds with one
+  that shows real content during the wait
+  ([interaction](https://toss.tech/article/interaction)).
+- **No loading animation where nothing is waiting.** Used for decoration it
+  tells the user to wait for something that is not coming.
