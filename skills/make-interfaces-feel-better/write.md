@@ -148,12 +148,14 @@ An error message says what happened in the user's terms and what to do next, nex
 - **But the real reason must reach the screen.** Swallowing a specific failure into "Something went wrong", or dropping it so the screen waits forever, is the opposite mistake. If the system told you why, tell the user in their terms.
 - **Name the right failure and send the user the right way.** A failure in the phone's own connection must not tell the user to check the PC app. A failure after a successful open must not be labelled a refusal.
 - **Phrase fixes positively and early.** "Use only letters", not "Don't use numbers or symbols", shown before the mistake when possible. When the same error keeps firing, change the interaction rather than the wording.
+- **Check an entry once the user has finished it.** Validate when they submit, or when they leave a field they filled in, never on the first keystroke: an error that appears mid-word faults them for something they have not finished typing. Feedback while typing is for helpers that guide the entry, such as a password strength meter or a character count. Keep what they typed, and show the message next to the field.
 - **Status must be honest.** Do not show "connected" during a grace period when the connection is gone; show "reconnecting". Do not flash "unknown" because one read was missed; keep the last known value briefly and say when it is stale.
 
 ## When the App Acts, Say So
 
 When the app does something on the user's behalf (applies a default, starts a service, changes a file), disclose it three times: before the click, in a success message that names what happened, and in a specific message if it fails. Do not replace disclosure with refusal or with an extra modal. Disclosure states the action as a fact, never as a favour (see Not a Friend).
 
+- **Prefer undo to a confirmation.** Ask first only before an action that is uncommon and cannot be undone. A routine action runs at once, even a destructive one, and its result offers undo, named for what it undoes (`Undo delete`). Confirmations shown often teach people to click through them without reading: if one answer is chosen almost every time (the Windows guidelines put it at 98%), remove the dialog. Never make the destructive button the default.
 - **A confirmation is one dialog with one factual line about the consequence.** No "I understand" checkboxes, no essays to acknowledge, no disabled navigation behind a lock banner.
 - **The title names the action and the buttons repeat it.** "Delete this project" offers `Delete project` and `Cancel`, never a bare `Yes` and `No`, which make the dialog a question and the buttons replies.
 - **Respect a refusal.** Ask for elevation or permission once; if the user declines, say what is unavailable and how to get it later, and stop asking.
@@ -182,6 +184,7 @@ A screen is made of controls, their labels and their state. An explanation of wh
 - **The shelf is next to the item.** The info button sits beside the label it explains, or the expander directly under it. Not a help page elsewhere, and not a note that is always open.
 - **Shelved text follows the same rules.** It says what changes and when to change it, in the user's terms, with no persona and no selling.
 - **What the reader needs in order to act stays on the screen.** A confirmation's consequence line, an error with its fix, a warning before an action that cannot be undone, and help that applies to the current state (see Short, Conditional Help) are not reference material.
+- **Usefulness does not keep a note on the screen.** Almost any line can be defended as useful. 뒤로가기는 OpenAI 서버에 전송되지 않습니다 is true, and someone will argue that it reassures the reader about privacy, but nobody asked, and a few useful lines under each control add up to fine print laid out beneath the form like the terms of an insurance policy. The test is the one above: does the reader need it to act on this screen now? Anything else goes on the shelf however useful it is, and a line that answers no question is deleted (see Not a Salesperson).
 
 | Before | After |
 | --- | --- |
@@ -230,9 +233,11 @@ Inside a game's fiction the parts of a line are joined with words instead (see [
 
 ## Korean Register
 
-- **Sentences use 합니다체; status lines, empty states, short results and labels use noun phrases.** 해요체 statements are the friend's voice (see Not a Friend). One app rewrote its whole catalogue this way: "기다리는 요청이 없어요" became "승인 요청 없음", and "받은 요청을 확인하고 있어요" became "받은 요청을 확인 중입니다".
-- **Buttons and menu items take no sentence ending.** "저장", "다시 연결", "서비스 시작", never "저장해요".
-- **Instructions end in -십시오 or -세요, whichever fits the product's overall tone.** "다시 연결을 눌러 재시도하십시오." or "다시 연결을 눌러 재시도하세요." -세요 can feel too familiar in a formal product, and -십시오 too stiff in a casual one; pick one and use it on every screen. -세요 is the one 해요체 form that pairs with 합니다체 statements, so do not let it spread to statements ("확인했어요").
+- **Sentences use 합니다체; status lines, empty states, short results and labels use noun phrases.** 해요체 statements are the friend's voice (see Not a Friend). One app rewrote its whole catalogue this way: "기다리는 요청이 없어요" became "승인 요청 없음", and "받은 요청을 확인하고 있어요" became "받은 요청을 확인 중입니다". This is the register of Microsoft's [Korean Localization Style Guide](https://download.microsoft.com/download/5/b/6/5b62389f-4e3b-4c77-bc18-94efba2fa7bb/kor-kor-StyleGuide.pdf), which puts error messages in ~니다. Consumer apps such as Toss write every line in 해요체, but Toss's first UX writer described the switch as a branding move that barely changed the metrics, so it is no usability reason to follow them.
+- **Buttons and menu items take no sentence ending and no full stop, and neither do titles and labels.** "저장", "다시 연결", "서비스 시작", never "저장해요", and no full stop after "저장".
+- **Instructions end in -십시오 or -세요, whichever fits the product's overall tone.** "다시 연결을 눌러 재시도하십시오." or "다시 연결을 눌러 재시도하세요." -세요 can feel too familiar in a formal product, and -십시오 too stiff in a casual one; pick one and use it on every screen. -세요 is the one 해요체 form that pairs with 합니다체 statements, so do not let it spread to statements ("확인했어요"). Microsoft's guide picks -세요 for its products and keeps -십시오 for licence and legal text.
+- **A dialog is closed with 닫기.** 취소 on a button that only dismisses a dialog reads as cancelling the work the reader is doing, which is why Toss standardised its dismiss button as 닫기. Keep 취소 for stopping something under way (다운로드 취소). On a confirmation the other button names the action: `프로젝트 삭제` and `닫기`.
+- **The polite ending is honour enough.** Do not stack honorifics: -시- goes on the last verb at most and never on a thing (파일이 준비되셨습니다), and the reader gets no 께서, 계시다 or 여쭈다. Toss bans the same words in its own 해요체 for the same reason: they make the sentence long and servile.
 - **Speaking to the reader instead of narrating their steps** ("승리하려면 이 치트키를 입력합니다" is narration) is a Korean writing rule, kept with the translationese rules in the 체계적 추론자 v4 style of [115dkk/good-korean-claude](https://github.com/115dkk/good-korean-claude). Help text, dialogs and READMEs follow it.
 - **The only exception is a deliberate character voice,** such as a game's in-world dialogue. Settings, errors and confirmations around it still use 합니다체. See [game-write.md](game-write.md) for how system text and character monologue divide the work.
 - **READMEs and documentation use either the plain written style (-다) or 합니다체,** one of them for the whole document, never 해요체.
@@ -274,6 +279,10 @@ A README has two readers: someone deciding whether to use the project, and someo
 | A figure beside a claim | Check that it proves that claim, and that its tense and scope match the source (Not a Salesperson) |
 | "will not", "never", "remains blocked", "is not shown as" about the product; a policy page or README that opens with what the product does not collect, charge or show (~는 받지 않습니다, ~가 없으며) | Delete, or turn into what the user can do; keep a negative the law asks for or one that changes what the reader does (Not a Salesperson) |
 | Verbs that carry an image or a feeling (담다, 남기다, 알려 주다) | The verb of the operation (Not a Writer) |
+| A confirmation dialog before a routine or undoable action; the destructive button as the default | Run it and offer undo; confirm only an uncommon action that cannot be undone; no default on the destructive button (When the App Acts, Say So) |
+| An error shown while the user is still typing | Check on submit or when the field is left; live feedback only for helpers such as a strength meter or a character count (Errors Are Instructions) |
+| A note kept on the screen because it is useful or reassuring | Shelve it unless the reader needs it to act now; delete it if it answers no question (Explanations Go on the Shelf) |
+| 취소 on a button that only closes a dialog; 께서, 계시다, 여쭈다, or -시- on several verbs or on a thing; a full stop on a button, title or label | 닫기; the polite ending alone; no full stop (Korean Register) |
 | Korean statements ending in -어요, -아요 or -해요 outside character dialogue | 합니다체 for sentences, noun phrases for status and labels |
 ## Reporting
 
