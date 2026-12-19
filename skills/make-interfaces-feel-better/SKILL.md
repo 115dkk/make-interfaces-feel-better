@@ -1,7 +1,7 @@
 ---
 name: make-interfaces-feel-better
 description: >-
-  Design engineering principles for making interfaces feel polished. Use when building UI components, reviewing frontend code, or doing visual detail work: animations, hover states, shadows, borders, typography, icons, micro-interactions, product copy. Covers web (CSS/React) and Qt desktop apps (Qt Widgets, QSS, QPainter, QML). Triggers on UI polish, "make it feel better", "feels off", stagger animations, border radius, optical alignment, font smoothing, tabular numbers, image outlines, box shadows, icon stroke weight, motion restraint, color palette, accent color, dark mode, Qt, QWidget, QSS, QPainter, paintEvent, QML, item delegate, sizeHint, HiDPI, theme switch, status indicator, full-screen takeover, consent screen, escape hatch, cancel button, countdown timer, warning banner, QR pairing flow, "this screen is scary", small text, legibility, UX writing, microcopy, labels, tooltips, empty states, error messages, jargon on screen, marketing copy, landing page, README, Korean UI register, 해요체.
+  Design engineering principles for making interfaces feel polished. Use when building UI components, reviewing frontend code, or doing visual detail work: animations, hover states, shadows, borders, typography, icons, micro-interactions, product copy. Covers web (CSS/React) and Qt (Widgets, QSS, QPainter, QML). Triggers on UI polish, layout, forms, loading, shortcuts, "make it feel better", "feels off", stagger animations, border radius, optical alignment, font smoothing, tabular numbers, image outlines, box shadows, icon stroke weight, motion restraint, color palette, accent color, dark mode, QWidget, QSS, QPainter, paintEvent, QML, item delegate, sizeHint, HiDPI, theme switch, status indicator, full-screen takeover, consent screen, escape hatch, cancel button, countdown timer, warning banner, QR pairing flow, "this screen is scary", small text, legibility, UX writing, microcopy, labels, tooltips, empty states, error messages, jargon on screen, marketing copy, landing page, README, Korean UI register, 해요체.
 ---
 
 # Details that make interfaces feel better
@@ -16,10 +16,11 @@ When reviewing, slow the interface down: replay motion at 10% speed in the brows
 | --- | --- |
 | [Typography](typography.md) | Size floors, text wrapping, font smoothing, tabular numbers, variable fonts (Qt), CJK fallback metrics |
 | [Surfaces](surfaces.md) | Border radius, optical alignment, shadows, image outlines, hit areas, status glyphs |
-| [Layout](layout.md) | Controls kept near their labels, row width caps, what the trailing edge is for, label placement, dialog button order |
+| [Layout](layout.md) | Controls kept near their labels, row width caps, what the trailing edge is for, label placement, dialog button order, sticky chrome kept off the focused control |
+| [Forms](forms.md) | Asking once, `autocomplete` values, submit buttons kept enabled |
 | [Animations](animations.md) | Interruptible animations, enter/exit transitions, icon animations, scale on press, motion restraint, loading indicators matched to the wait |
 | [Icons](icons.md) | Icon stroke weight, states via `currentColor`, outline vs fill, sizing, RTL flipping |
-| [Performance](performance.md) | Transition specificity, `will-change` usage |
+| [Performance](performance.md) | Transition specificity, `will-change` usage, response time and keyboard paths in daily-use tools |
 | [Color](color.md) | Palette restraint, perceptual ramps, one color one meaning, one filled action, token roles, dark mode, measured contrast |
 | [Writing](write.md) | Product copy and READMEs: effect over mechanism, internals off the screen, filler, no persona (friend, salesperson, writer), headlines that say what the thing is, policy pages, error messages, disclosure, tooltips, explanations shelved behind an info button or expander, undo instead of confirmation, entries checked once finished, key names filled in from the binding, every locale, one middle dot joining two items, Korean register |
 | [Game writing](game-write.md) | Text inside games: a fiction everyone in it lives as true, no selling to a player who already chose the game (gacha shops included), situation before feature, in-world forms, machine voice vs character monologue, real failures kept out of the fiction, characters who cannot see the screen and have work instead of features to recite, the first minutes of play, chapter names that keep the story's secrets, clues instead of hint ladders, words instead of middle dots, absurd humour |
@@ -158,6 +159,9 @@ Do not push a value, a primary action or a frequently used control to the traili
 | `text-xs`, `10px` or `11px` on labels, descriptions or errors | Raise to the size floor; small sizes only for named exceptions (see [typography.md](typography.md)) |
 | Setting description names the config key or the mechanism | Describe the effect on the user and when to change it (see [write.md](write.md)) |
 | An explanation printed under every setting, always visible | The label carries the effect; the explanation goes behind an info button or expander beside the item (see [write.md](write.md)) |
+| A disabled submit button with no reason given, or a later step that asks again for what was entered earlier | Keep the button enabled and say what is missing on press; prefill earlier answers or offer to reuse them (see [forms.md](forms.md)) |
+| A sticky header, footer or cookie banner covering the control that has keyboard focus | `scroll-padding` for the sticky height; a banner that stays takes its own space (see [layout.md](layout.md)) |
+| A daily-use tool that waits on the network for each change, or has commands only the mouse can reach | Apply the change locally and sync behind it, except for payments and actions that cannot be undone; a shortcut for every frequent action and a command palette (see [performance.md](performance.md)) |
 | A confirmation dialog before every delete, or an error that appears while the user is still typing | Run an undoable action and offer undo, and hold one that cannot be undone behind an undo or confirm it; check an entry once it is finished (see [write.md](write.md)) |
 | `error.message` or an error code rendered as the message | Written message with cause and next action; raw text in details or the log (see [write.md](write.md)) |
 | A key name typed into a sentence where keys can be rebound; a policy page that opens with what the product does not collect | Fill the key in from the current binding; let the list of what is collected be the proof (see [write.md](write.md)) |
@@ -173,7 +177,7 @@ Use `full` when no review mode is supplied.
 | Mode | Coverage | Finding cap |
 | --- | --- | --- |
 | `quick` | Primary user path and highest-traffic states; report only `HIGH` and `MEDIUM` issues | 5 |
-| `full` | Entire requested scope across typography, surfaces, layout, animations, icons, performance, color, writing, and (in Qt projects) qt | 15 |
+| `full` | Entire requested scope across typography, surfaces, layout, forms, animations, icons, performance, color, writing, and (in Qt projects) qt | 15 |
 
 ### Scope and Coverage
 
@@ -261,6 +265,9 @@ When there are no findings, omit the findings table, state "No actionable interf
 - [ ] Icon stroke weight matches adjacent text weight, and icon states recolor one SVG through `currentColor` (see [icons.md](icons.md))
 - [ ] No label, description, error or button text below the size floor; small sizes are named exceptions (see [typography.md](typography.md))
 - [ ] Copy says what the user gets, shows no internals, repeats nothing already shown, gives the product no persona, shelves explanations behind an info button or expander instead of printing them under each setting, uses 합니다체 rather than 해요체 in Korean, never lists with middle dots (one per line, joining two items), and every error states the cause and the next action instead of a raw message (see [write.md](write.md))
+- [ ] Forms ask for nothing twice in one process, fields about the user carry `autocomplete` values, and submit buttons stay enabled and say what is missing unless the reason is plain at a glance (see [forms.md](forms.md))
+- [ ] No sticky header, footer, banner or toast hides the control that has keyboard focus (see [layout.md](layout.md))
+- [ ] Daily-use tools start a visible response within 100ms, show the user's change before the network confirms it (not for payments or actions that cannot be undone), and give every frequent action a shortcut and a place in a command palette (see [performance.md](performance.md))
 - [ ] Actions that can be undone run and offer undo instead of asking first, and entries are checked once the user has finished them, not while typing (see [write.md](write.md))
 - [ ] Games: the protagonist's situation explains every feature, system text stays dry while characters carry emotion, no in-world text mentions the game's own infrastructure, no character names a key, a guide arrow or the account, controls are taught one at a time, and nothing inside the game sells the game, paid shops included (see [game-write.md](game-write.md))
 - [ ] Qt projects: QSS carries colors only, chrome is painted, animations are interruptible code, theme switches re-run the startup styling path, and visual changes are proven with offscreen renders (see [qt.md](qt.md))
@@ -269,9 +276,10 @@ When there are no findings, omit the findings table, state "No actionable interf
 
 - [typography.md](typography.md) — Size floors, text wrapping, font smoothing, tabular numbers, variable fonts (Qt), CJK fallback metrics
 - [surfaces.md](surfaces.md) — Border radius, optical alignment, shadows, image outlines, status glyphs
-- [layout.md](layout.md): controls kept near their labels, row width caps, the trailing edge, label placement, dialog button order, Qt form layouts
+- [layout.md](layout.md): controls kept near their labels, row width caps, the trailing edge, label placement, dialog button order, sticky chrome and focus, Qt form layouts
+- [forms.md](forms.md): asking once, `autocomplete` values, submit buttons kept enabled
 - [animations.md](animations.md) — Interruptible animations, enter/exit transitions, icon animations, scale on press, loading indicators
-- [performance.md](performance.md) — Transition specificity, `will-change` usage
+- [performance.md](performance.md) — Transition specificity, `will-change` usage, response time and keyboard paths in daily-use tools
 - [color.md](color.md) — Palette restraint, perceptual ramps, one color one meaning, token roles, dark mode, measured contrast
 - [icons.md](icons.md) — Icon stroke weight, states via `currentColor`, outline vs fill, sizing, RTL flipping
 - [write.md](write.md): product copy and READMEs, from labels and setting descriptions to error messages, the product's persona and Korean register

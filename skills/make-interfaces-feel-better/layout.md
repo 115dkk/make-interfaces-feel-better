@@ -66,6 +66,29 @@ often.
 - **Write the layout in leading and trailing terms, not left and right.** In
   right-to-left locales the layout mirrors, and so does every rule here.
 
+## Sticky Chrome Never Covers the Focus
+
+A sticky header or footer, a cookie banner, a toast or a floating panel sits
+over the content. When keyboard focus moves to a control underneath it, that
+control must still be visible. WCAG 2.2 fails a page where content the author
+added hides the focused control entirely
+([2.4.11 Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)).
+
+- **Reserve the sticky chrome's height in the scroll.** On the web, set
+  `scroll-padding-top` and `scroll-padding-bottom` on the element that
+  scrolls (`html` when the whole page scrolls; on `body` it has no effect) to
+  the height of the sticky header and footer, so moving focus or jumping
+  to an anchor scrolls the element clear of them.
+- **A banner that stays takes its own space.** A cookie banner or notice that
+  remains on screen pushes the content instead of floating over the controls
+  a person may tab to. A toast without controls sits where no control is, or
+  leaves with the next focus move; a toast with an Undo stays clear of other
+  controls and stays reachable by keyboard while it is shown.
+- **Qt:** when focus moves to a widget inside a `QScrollArea`, call
+  `ensureWidgetVisible(widget, xmargin, ymargin)` with a vertical margin at
+  least as tall as anything pinned over the viewport. The default margin is
+  50px.
+
 ## Qt
 
 - **QFormLayout follows the platform's form style.** The macOS style
@@ -99,3 +122,5 @@ often.
   right-to-left locales
 - [ ] Qt: forms on resizable windows cap their width or keep fields at their
   size hint
+- [ ] No sticky header, footer, banner or toast hides the control that has
+  keyboard focus
