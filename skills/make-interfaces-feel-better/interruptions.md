@@ -191,27 +191,34 @@ people scan without verifying anything.
   sample.
 - **Let people paste and let password managers fill.** A code or password
   field that blocks paste makes people retype a one-time code by hand, which
-  WCAG 2.2 treats as a memory test (3.3.8 Accessible Authentication).
+  WCAG 2.2 counts as a cognitive function test (3.3.8 Accessible
+  Authentication).
 
 ## Ask Without Pressure
 
 A consent, permission or opt-in prompt is an interruption with a decision in
-it, and the easiest way to win the decision is to cheat. The European Data
-Protection Board's guidelines on deceptive design patterns and Toss's launch
-rules for partner apps list the same tricks. None of them is allowed.
+it, and the easiest way to win the decision is to cheat. Between them, the
+European Data Protection Board's guidelines on deceptive design patterns and
+Toss's launch rules for partner apps name the tricks below. None of them is
+allowed.
 
 - **Nothing is ticked in advance.** A pre-ticked box, or doing nothing, is not
   consent.
 - **Refusing takes no more steps than agreeing,** and is as easy to find. The
   answer that shares less is not a faint link under the answer that shares
-  more.
+  more: neither answer is filled, an exception to filling one action per view
+  (see [color.md](color.md#fill-one-action-per-view)).
 - **Do not ask on the way in or on the way out.** No permission or marketing
   prompt the moment the product opens, and none when the user presses Back:
   Back goes back. Ask when the feature that needs the permission is used, and
-  say what the user gets from it.
+  say what the user gets from it. A consent the law requires before anything
+  runs, such as for cookies, is the exception, and it still offers both
+  answers alike.
 - **No guilt, fear or pleading.** A decline button that mocks the reader
-  ("No thanks, I don't like saving"), a warning about what they will lose, or a
-  pleading illustration steers the answer instead of asking for it.
+  ("No thanks, I don't like saving"), a threat or an exaggerated loss ("you
+  will lose all your benefits"), or a pleading illustration steers the answer
+  instead of asking for it. Saying plainly what will not work without the
+  permission is information, and stays.
 - **A refusal holds.** Do not ask again on every launch until the user gives
   in. Say where the setting lives and stop (see
   [write.md](write.md#when-the-app-acts-say-so)).

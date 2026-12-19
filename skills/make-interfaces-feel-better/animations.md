@@ -410,9 +410,9 @@ spends the same budget. Choose it by how long the wait is
 
 | Expected wait | Show |
 | --- | --- |
-| Under about 1 s | Nothing. A spinner that flashes for a moment reads as a glitch, and a page that blinks through a skeleton feels harder to follow than one that simply appears. |
+| Under about 1 s | No loading indicator. The control still answers the press at once, but a spinner that flashes for a moment reads as a glitch, and a page that blinks through a skeleton feels harder to follow than one that simply appears. |
 | About 1 to 10 s | A looped indicator on the thing that is loading, not over the whole screen. |
-| Over 10 s | How much is done (a percentage or steps), and a visible way to stop. |
+| Over 10 s | How much is done (a percentage or steps), and a visible way to stop where stopping is safe. |
 
 - **When the length is unknown, delay the indicator instead of flashing it.**
   Show it only once the wait has passed about a second.

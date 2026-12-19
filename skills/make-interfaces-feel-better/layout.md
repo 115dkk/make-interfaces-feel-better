@@ -16,21 +16,23 @@ In Nielsen Norman Group's 2017 eyetracking study on a 1920px screen, 80% of
 fixations fell on the left half of the page, and a monitor 900px wider than in
 their 2010 study had moved the peak of attention only about 200px to the right
 ([Horizontal Attention Leans Left](https://www.nngroup.com/articles/horizontal-attention-leans-left/)).
-In a form study, the eye took about 500ms to travel from a left-aligned label to
+In a small eyetracking test of form layouts, the eye took about 500ms to travel from a left-aligned label to
 a field far from it, and about 50ms from a label placed above the field
 ([Label Placement in Forms](https://www.uxmatters.com/mt/archives/2006/07/label-placement-in-forms.php)).
 
-- **Do not push a control, value or action to the trailing edge of a wide
-  container.** Keep it within reach of its label: cap the width of label and
+- **Do not push a value, a primary action or a frequently used control to
+  the trailing edge of a wide container.** Keep it within reach of its label: cap the width of label and
   control rows at about `600px` (the default clamp of GNOME's preference pages,
   and the width beyond which the Win32 guidelines call control panel pages
   unwieldy), put the label above, or right-align the labels against
-  left-aligned controls so the two meet in the middle.
+  left-aligned controls so the two meet in the middle. Windows' settings
+  guidance caps its pages at about 1000 to 1100px with the control at the
+  card's far edge; that is a ceiling, and this one is lower on purpose.
 - **The usual cause is a full-width row with the space in the middle:**
   `justify-content: space-between`, `margin-left: auto`, a spacer or a stretch
-  between the label and its control. The trailing switch that sits a thumb's
-  width from its label in a 390px phone row is most of the screen away from it
-  in a maximised desktop window. A pattern copied from a phone layout needs the
+  between the label and its control. In a 390px phone row the trailing switch
+  is a glance away from its label; in a maximised desktop window the same row
+  puts it most of the screen away. A pattern copied from a phone layout needs the
   phone's width cap to come with it.
 - **A container does not grow just because the window did.** A settings page, a
   form, a key and value card or a dialog keeps a maximum width and lets the
@@ -38,9 +40,10 @@ a field far from it, and about 50ms from a label placed above the field
   columns, a timeline or a canvas, may use the width; a table still sizes its
   columns to their content instead of stretching each row's values apart.
 - **In forms, the label goes above the field** where there is vertical room. If
-  labels sit beside the fields, right-align them so each one ends next to its
-  field. A column of left-aligned labels with the fields far to their right is
-  the slowest arrangement to read.
+  labels sit beside the fields, keep each one close to its field: align the
+  labels toward the fields, or keep a column of left-aligned labels no wider
+  than its longest label. Labels with the fields far to their right are the
+  slowest arrangement to read.
 
 ## The Trailing Edge Is for the Rarely Needed and the Conventional
 
@@ -77,18 +80,19 @@ often.
   holds these rows.
 - **QDialogButtonBox lays out standard buttons in the order of the current
   style.** Add OK, Cancel and the rest to it by role instead of placing them in
-  a `QHBoxLayout` yourself.
+  a `QHBoxLayout` yourself. A dialog that only dismisses gets the Close role,
+  labelled 닫기 in Korean, not Cancel (see [write.md](write.md#korean-register)).
 
 ## Checklist
 
-- [ ] No control, value or primary action sits at the trailing edge of a row
-  wider than about `600px`; label and control rows are capped, stacked, or use
+- [ ] No value, primary action or frequently used control sits at the trailing
+  edge of a row wider than about `600px`; label and control rows are capped, stacked, or use
   right-aligned labels
 - [ ] No full-width `space-between`, `margin-left: auto` or stretch separates a
   label from its control in a desktop-width container
 - [ ] Settings pages, forms, cards and dialogs keep a maximum width as the
   window grows
-- [ ] Form labels sit above their fields, or right-aligned beside them
+- [ ] Form labels sit above their fields, or beside them and close to them
 - [ ] The trailing edge holds only secondary items and platform conventions
 - [ ] Dialog buttons come from the toolkit's button box, in platform order
 - [ ] Layout is written in leading and trailing terms so it mirrors in

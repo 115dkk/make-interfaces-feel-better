@@ -14,6 +14,9 @@ be verified.
 - `trailing-edge.md`: evidence for and against keeping controls away from the
   trailing edge of wide rows, platform width caps, conventions to exempt, and
   the eye-exercise question.
+- `verified-in-session.md`: quotes read directly for claims the three notes do
+  not hold (Microsoft's Korean style guide, QFormLayout, Material's dark theme,
+  WebKit on `text-wrap: pretty`, NN/g).
 
 This folder is working material for one pull request. It is removed before
 that pull request merges, so it never ships with the plugin.

@@ -152,6 +152,7 @@ recomputation per toggle; a custom-painted widget just reads its own state in
 | Font smoothing | `painter.setRenderHint(QPainter::Antialiasing)` and `QPainter::TextAntialiasing` in every custom `paintEvent`; set an app-default `QFont` with per-platform fallbacks | Default renderer handles it |
 | Minimum hit area | Widget rect ≥ 40×40 even when the painted control is smaller — paint small inside a larger rect (the pseudo-element trick, inverted); override `sizeHint()` | `TapHandler` margins / larger `MouseArea` than the visual |
 | Optical alignment | Nudge in paint code or per-side layout margins; icon-side padding = text-side − 2px still applies | Same, with `anchors` offsets |
+| Keep things near their labels ([layout.md](layout.md)) | Cap the width of the widget holding a form or settings rows; `QFormLayout::FieldsStayAtSizeHint` or `WrapAllRows`; no label, `addStretch()`, switch rows across a full-width widget; buttons through `QDialogButtonBox` | `Layout.maximumWidth` on the form column; no `Layout.fillWidth` spacer between a label and its control |
 | Image outlines | After drawing a pixmap, stroke a 1px rounded rect in `rgba(0,0,0,0.1)` / `rgba(255,255,255,0.1)` (pure black/white only, per [surfaces.md](surfaces.md)) | 1px `border` on the wrapping `Rectangle` with the same colors |
 
 CJK text has an extra Qt-specific trap — Latin-only primary fonts clip

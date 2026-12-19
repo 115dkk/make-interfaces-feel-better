@@ -68,6 +68,8 @@ accent-colored text on a neutral button reads as a link.
   categories rather than competing as peers.
 - An existing hierarchy that already shows emphasis another way stays; do not
   recolor controls only to fit this rule.
+- A consent or permission prompt fills neither answer, so that refusing looks
+  as available as agreeing (see [interruptions.md](interruptions.md#ask-without-pressure)).
 
 ## Tokenize and Restrict
 
@@ -103,18 +105,18 @@ AMOLED power argument doesn't apply there).
   visible even when neither color is nameable on its own.
 - Pure RGB primaries (`#FF0000`, `#00FF00`, `#0000FF`) are the fastest way to
   make a UI look dated. Desaturate and shift them.
-- **iOS's pure-black base is a panel choice, not a look to copy.** Apple's dark
-  mode starts from pure black because an OLED panel switches black pixels off,
-  which saves power and gives true black. It is not there because it looks
-  better: Material, on the same OLED phones, recommends dark grey, because
-  shadows and elevation stay visible on grey and vanish on black, and light
-  text glares less on grey ([Material dark theme](https://m2.material.io/design/color/dark-theme)).
+- **iOS's pure-black base is a panel choice, not a look to copy.** On an OLED
+  panel black pixels switch off, which saves power and gives true black; that
+  is what a pure-black base such as iOS's dark mode buys. It is not a sign
+  that pure black looks better: Material, on the same OLED phones, uses dark
+  grey "which increases visibility for shadows and also reduces eye strain
+  for light text" ([Material Components](https://github.com/material-components/material-components-android/blob/master/docs/theming/Dark.md)).
   A large pure-black field also reads as an unlit void rather than a surface,
   and across a whole screen it can feel oppressive, like a dark room, not
   calm. Use pure black only where the panel is OLED and true black is the
   point (a full-screen video player, an always-on display), never because it
   is preferred.
-- The one exception, by design: the 1px **image outline** from
+- The other exception, by design: the 1px **image outline** from
   [surfaces.md](surfaces.md) must stay pure black/white at 10% alpha —
   tinted outlines read as dirt on the image edge.
 
@@ -180,7 +182,8 @@ When starting from nothing:
 - [ ] One filled primary action per view; peers are neutral
 - [ ] Every color in code goes through a named role token, used only in its
   role
-- [ ] No `#000000` background, no `#FFFFFF` surface, no RGB primaries
+- [ ] No `#000000` background except a true-black OLED view such as a video
+  player, no `#FFFFFF` surface, no RGB primaries
 - [ ] Neutrals hold one temperature (cool, warm or none) across the ramp
 - [ ] Dark theme tuned after reversal: lower accent chroma, wider dark-end
   spacing, every pair remeasured
