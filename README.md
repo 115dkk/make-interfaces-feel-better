@@ -9,6 +9,7 @@ This fork extends the original (which is web/CSS-focused) with the items below. 
 - **Qt guidance** (`qt.md`) — how each principle maps onto Qt Widgets and QML, why QSS must stay a color-only layer, and how to build chrome with QPainter and design tokens instead
 - **Color discipline** (`color.md`) — palette restraint, color tokenization, and dark mode background rules
 - **Interruptions and consent** (`interruptions.md`) — full-screen takeovers, security ceremonies, escape routes, countdown wording, warning habituation, and showing a machine-readable code without teaching people to trust one
+- **Layout** (`layout.md`): controls kept near their labels instead of at the far end of a wide row, width caps for settings pages and forms, what the trailing edge is for (rarely used items and platform conventions), labels above fields, and Qt's form layout and dialog button box
 - **Icon discipline** (`icons.md`) — stroke weight matched to text, states through `currentColor`, outline versus fill, sizing, RTL flipping
 - **Product copy** (`write.md`): name things by what the user gets, keep internals off the screen, cut filler, give the product no persona (it does not chat, comfort, sell itself or write prose), say what the thing is in the headline, let a policy page prove by its contents, turn raw errors into instructions, shelve explanations behind an info button or expander instead of printing them under every setting, fill key names in from the binding and teach a shortcut where it is used, disclose what the app does on the user's behalf, ship every string in every locale, use a middle dot only to join two items and never to list, keep Korean UI in 합니다체, and write READMEs for users and developers rather than as advertisements
 - **Game writing** (`game-write.md`): build the protagonist's situation before the feature, let the machine speak like a machine and the characters like people, keep keys, guide arrows and the account out of characters' mouths, give characters work to do instead of features to recite, teach one control at a time, name chapters without giving the story away, keep real outages out of the fiction, and put clues in the world instead of numbered hint ladders
@@ -31,6 +32,7 @@ This fork extends the original (which is web/CSS-focused) with the items below. 
 - Palette restraint and color tokens (fork addition)
 - Qt Widgets/QML adaptation of all principles (fork addition)
 - Readable text size floors (fork addition)
+- Controls near their labels and row width caps (fork addition)
 - Product copy and error messages (fork addition)
 
 ## Installation

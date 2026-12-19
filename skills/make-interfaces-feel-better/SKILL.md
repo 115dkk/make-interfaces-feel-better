@@ -16,6 +16,7 @@ When reviewing, slow the interface down: replay motion at 10% speed in the brows
 | --- | --- |
 | [Typography](typography.md) | Size floors, text wrapping, font smoothing, tabular numbers, variable fonts (Qt), CJK fallback metrics |
 | [Surfaces](surfaces.md) | Border radius, optical alignment, shadows, image outlines, hit areas, status glyphs |
+| [Layout](layout.md) | Controls kept near their labels, row width caps, what the trailing edge is for, label placement, dialog button order |
 | [Animations](animations.md) | Interruptible animations, enter/exit transitions, icon animations, scale on press, motion restraint |
 | [Icons](icons.md) | Icon stroke weight, states via `currentColor`, outline vs fill, sizing, RTL flipping |
 | [Performance](performance.md) | Transition specificity, `will-change` usage |
@@ -125,12 +126,17 @@ Small text is an exception you justify, not a default. Web floors: `16px` for lo
 
 Name and describe things by what the user gets, not how it works. Keep internals (config keys, process names, registry paths, state-machine terms) off the screen, cut sentences that repeat what is already shown or defend the product, give the product no persona (not a friend who chats and comforts, not a salesperson who praises or defends it, not a writer who reaches for images), shelve explanations of a control behind an info button or expander beside it instead of printing them under it, and never show a raw error as the message: say what happened and what to do, and keep the raw text in details or the log. See [write.md](write.md).
 
+### 25. Keep Things Near What They Belong To
+
+Do not push a control, value or action to the trailing edge of a wide row, where it sits far from its label and where attention is thinnest. Cap label and control rows at about `600px`, put the label above, or right-align labels against their controls. The trailing edge holds rarely used items and platform conventions (window controls and dialog buttons on the platform's side, right-aligned numeric columns). Say trailing, not right, so the rule mirrors in right-to-left locales. See [layout.md](layout.md).
+
 ## Common Mistakes
 
 | Mistake | Fix |
 | --- | --- |
 | Same border radius on parent and child | Calculate `outerRadius = innerRadius + padding` |
 | Icons look off-center | Adjust optically with padding or fix SVG directly |
+| Label at the leading edge and its switch, value or button at the far end of a full-width row (`space-between`, `margin-left: auto`, a stretch) | Cap the row at about `600px`, stack the label above, or right-align labels against the controls (see [layout.md](layout.md)) |
 | Border used only to fake elevation | Use layered `box-shadow` with transparency; keep structural and state borders |
 | Jarring staged entrance or contextual exit | Stagger infrequent entrances and keep context-preserving exits subtle |
 | Numbers cause layout shift | Apply `tabular-nums` |
@@ -165,7 +171,7 @@ Use `full` when no review mode is supplied.
 | Mode | Coverage | Finding cap |
 | --- | --- | --- |
 | `quick` | Primary user path and highest-traffic states; report only `HIGH` and `MEDIUM` issues | 5 |
-| `full` | Entire requested scope across typography, surfaces, animations, icons, performance, color, writing, and (in Qt projects) qt | 15 |
+| `full` | Entire requested scope across typography, surfaces, layout, animations, icons, performance, color, writing, and (in Qt projects) qt | 15 |
 
 ### Scope and Coverage
 
@@ -243,6 +249,7 @@ When there are no findings, omit the findings table, state "No actionable interf
 - [ ] No `transition: all` — only specific properties
 - [ ] `will-change` only on transform/opacity/filter, never `all`
 - [ ] Interactive elements have at least 40×40px hit area
+- [ ] No control, value or primary action sits at the trailing edge of a row wider than about `600px`; the trailing edge holds only secondary items and platform conventions (see [layout.md](layout.md))
 - [ ] One accent hue derived in a perceptual space; each hue keeps one meaning; one filled primary action per view; no pure black/white backgrounds; every contrast value measured (see [color.md](color.md))
 - [ ] Status glyphs are filled shapes that can't be misread as characters; neutral values are omitted, not printed (see [surfaces.md](surfaces.md))
 - [ ] Takeover screens are leavable with both a key and a visible control, the exit is stated in words, and leaving is reported as a cancellation rather than a failure (see [interruptions.md](interruptions.md))
@@ -257,6 +264,7 @@ When there are no findings, omit the findings table, state "No actionable interf
 
 - [typography.md](typography.md) — Size floors, text wrapping, font smoothing, tabular numbers, variable fonts (Qt), CJK fallback metrics
 - [surfaces.md](surfaces.md) — Border radius, optical alignment, shadows, image outlines, status glyphs
+- [layout.md](layout.md): controls kept near their labels, row width caps, the trailing edge, label placement, dialog button order, Qt form layouts
 - [animations.md](animations.md) — Interruptible animations, enter/exit transitions, icon animations, scale on press
 - [performance.md](performance.md) — Transition specificity, `will-change` usage
 - [color.md](color.md) — Palette restraint, perceptual ramps, one color one meaning, token roles, dark mode, measured contrast
