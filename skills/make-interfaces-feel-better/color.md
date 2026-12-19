@@ -103,6 +103,17 @@ AMOLED power argument doesn't apply there).
   visible even when neither color is nameable on its own.
 - Pure RGB primaries (`#FF0000`, `#00FF00`, `#0000FF`) are the fastest way to
   make a UI look dated. Desaturate and shift them.
+- **iOS's pure-black base is a panel choice, not a look to copy.** Apple's dark
+  mode starts from pure black because an OLED panel switches black pixels off,
+  which saves power and gives true black. It is not there because it looks
+  better: Material, on the same OLED phones, recommends dark grey, because
+  shadows and elevation stay visible on grey and vanish on black, and light
+  text glares less on grey ([Material dark theme](https://m2.material.io/design/color/dark-theme)).
+  A large pure-black field also reads as an unlit void rather than a surface,
+  and across a whole screen it can feel oppressive, like a dark room, not
+  calm. Use pure black only where the panel is OLED and true black is the
+  point (a full-screen video player, an always-on display), never because it
+  is preferred.
 - The one exception, by design: the 1px **image outline** from
   [surfaces.md](surfaces.md) must stay pure black/white at 10% alpha —
   tinted outlines read as dirt on the image edge.

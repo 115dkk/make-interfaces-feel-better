@@ -55,7 +55,7 @@ h1 {
 
 ### text-wrap: pretty
 
-Prevents orphaned words (a single word dangling on the last line) by adjusting line breaks throughout the paragraph. Unlike `balance`, it doesn't try to equalize line lengths — it just ensures the last line isn't embarrassingly short. Works on text of any length with no line-count limit.
+Prevents orphaned words (a single word dangling on the last line) by adjusting earlier line breaks. Unlike `balance`, it doesn't try to equalize line lengths, and it has no line-count limit. Engines differ in how much of the paragraph they reconsider: Chromium adjusts only the last four lines, while Safari (WebKit) evaluates the whole paragraph and also evens out the rag ([WebKit](https://webkit.org/?p=16547)). Expect a different result per browser, and more layout work in Safari on long text.
 
 This should be your **default for short-to-medium text** — paragraphs, descriptions, captions, list items, card text. For very long text (10+ lines), skip both `pretty` and `balance` — the browser's default wrapping is fine and you avoid unnecessary layout cost.
 
