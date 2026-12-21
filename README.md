@@ -56,7 +56,7 @@ npx skills add 115dkk/make-interfaces-feel-better
 
 ## Copy check hook
 
-The plugin registers a `PreToolUse` hook on `Write`, `Edit` and `MultiEdit`. Before the edit lands, the hook takes the lines it adds that contain Hangul, together with the other lines it adds within three lines of them, and asks a separate model, Claude Sonnet 5.5 at medium effort through your own `claude` CLI, whether any interface copy, README prose or page published for users (a privacy policy, terms of use, a help site) among them clearly breaks a rule in [`write.md`](skills/make-interfaces-feel-better/write.md).
+The plugin registers a `PreToolUse` hook on `Write`, `Edit` and `MultiEdit`. Before the edit lands, the hook takes the lines it adds that contain Hangul, together with the other lines it adds within three lines of them, and asks a separate model, Claude Sonnet 5.6 at medium effort through your own `claude` CLI, whether any interface copy, README prose or page published for users (a privacy policy, terms of use, a help site) among them clearly breaks a rule in [`write.md`](skills/make-interfaces-feel-better/write.md).
 
 - A breach denies the edit. The reason quotes each offending expression, one finding for each place a rule is broken, names the rule and gives a corrected wording, and Claude rewrites the text before writing it.
 - The nearby lines let the judge see code next to the copy, such as `{error.message}` rendered on the line below a Korean label.

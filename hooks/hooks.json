@@ -22,7 +22,7 @@
               "게임 문구 판정(write.md, game-write.md)"
             ],
             "timeout": 180,
-            "statusMessage": "write.md copy check (Claude Sonnet 5.5)"
+            "statusMessage": "write.md copy check (Claude Sonnet 5.6)"
           }
         ]
       }
