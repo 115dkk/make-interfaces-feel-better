@@ -63,7 +63,7 @@ The plugin registers a `PreToolUse` hook on `Write`, `Edit` and `MultiEdit`. Bef
 - Anything else goes through unchanged. Edits that add no line with Hangul, agent instruction files (`CLAUDE.md`, `AGENTS.md`, `SKILL.md` and Markdown under `skills/` or `.claude/`), tests, `.github`, files under `~/.claude` and `~/.codex`, and files listed in the repository's `.hookignore` are passed without calling the model. For other Markdown files the judge decides whether the text is a page users read or an internal document it leaves alone.
 - If the judge cannot run (no `claude` on `PATH`, a timeout, an error), the edit goes through and Claude is told it was not checked.
 
-Each judged edit costs one model call, about 5 to 10 seconds, on your Claude plan. The hook needs `python3` and `claude` on `PATH`. Copy in other languages is not judged yet.
+Each judged edit costs one model call, about 5 to 10 seconds, on your Claude plan. The hook needs `claude` on `PATH` and nothing else: it is a program for Windows, macOS and Linux that comes with the plugin, built in [good-korean-claude](https://github.com/115dkk/good-korean-claude), where its source is. Copy in other languages is not judged yet.
 
 To keep the hook off files it should not judge, such as quoted source text or copy you have already settled, list them in a `.hookignore` file at the root of the repository. It uses `.gitignore` syntax:
 
@@ -91,7 +91,7 @@ public/locales/
 
 A repository without `.hookgame` is never judged against `game-write.md`. A game file still costs one model call for each edit: both rule files go to the judge together, and a denial is headed 게임 문구 판정(write.md, game-write.md). Files listed in `.hookignore` are still passed without a call, and `.hookgame` is read only at the root of the git repository that contains the edited file.
 
-Claude Code keeps running the hooks of the plugin version it loaded at startup until the process exits, and `/clear` does not change that, so a session that was already open when the plugin updated still calls the old hook. When the hook finds that it is not the version recorded in `installed_plugins.json`, it runs the installed version's script with that version's `write.md` instead, so new rules and `.hookignore` handling reach sessions that are already open. This only happens in sessions that loaded a version with this behaviour. A change to `hooks/hooks.json` itself, such as a new hook or new arguments, still needs a restart of Claude Code.
+Claude Code keeps running the hooks of the plugin version it loaded at startup until the process exits, and `/clear` does not change that, so a session that was already open when the plugin updated still calls the old hook. When the hook finds that it is not the version recorded in `installed_plugins.json`, it runs the installed version's program with that version's `write.md` instead, so new rules and `.hookignore` handling reach sessions that are already open. This only happens in sessions that loaded a version with this behaviour. A change to `hooks/hooks.json` itself, such as a new hook or new arguments, still needs a restart of Claude Code.
 
 ## Usage
 

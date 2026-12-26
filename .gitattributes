@@ -1,0 +1,4 @@
+# On Windows, too, the script that picks the program keeps its line ends.
+* text=auto eol=lf
+*.exe binary
+bin/*/korean-hooks binary
