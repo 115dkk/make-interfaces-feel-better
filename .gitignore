@@ -1,5 +1,3 @@
 .DS_Store
 .vercel
 .env*.local
-.ruff_cache/
-__pycache__/

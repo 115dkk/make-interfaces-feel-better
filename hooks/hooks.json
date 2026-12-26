@@ -7,9 +7,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3",
+            "command": "${CLAUDE_PLUGIN_ROOT}/bin/korean-hooks",
             "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/korean_judge.py",
+              "judge",
               "--rules",
               "${CLAUDE_PLUGIN_ROOT}/skills/make-interfaces-feel-better/write.md",
               "--game-rules",
