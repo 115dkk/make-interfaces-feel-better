@@ -35,6 +35,10 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      # claude.ai takes no plugin that has a folder of this name at its top, and
+      # then the whole marketplace fails to sync (claude.com/docs/plugins/org-sync).
+      - name: There is no bin folder at the top
+        run: test ! -e bin
       - run: scripts/take-hooks.sh
       - name: Start the plugin in Claude Code
         run: |
